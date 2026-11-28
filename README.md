@@ -1,148 +1,34 @@
-# MediClinic — Parcial 1
+# Reto 09 – Buscador de GIFs con la API de GIPHY (Ionic + React + fetch)
 
-Proyecto del curso **Desarrollo de Software para Plataformas Móviles** (UAO).
+## 1. Conseguir la API key
+1. Crea una cuenta en https://developers.giphy.com/
+2. **Create an App** → elige **API** (no SDK) → ponle nombre y descripción.
+3. Copia la **API Key** que te muestra.
 
-Contiene dos aplicaciones independientes para la clínica **MediClinic**:
-
-| App | Carpeta | Tecnología | Propósito |
-|-----|---------|------------|-----------|
-| PWA Pacientes | `pwa-mediclinic/` | React + Vite + Service Worker | Administración de pacientes (recepción) |
-| App Médicos | `ionic-mediclinic/` | Ionic React + Tabs | Consulta y gestión de visitas médicas |
-
-> Las aplicaciones **no comparten datos**. Cada una usa su propio `localStorage`.
-
----
-
-## Estructura del repositorio
-
+## 2. Poner la key en el .env
+Copia `.env.example` como `.env` y pega tu clave:
 ```
-├── pwa-mediclinic/       # Ejercicio 1 — PWA React
-├── ionic-mediclinic/     # Ejercicio 2 — Ionic React
-├── screenshots/          # Capturas de pantalla
-└── README.md
+VITE_GIPHY_KEY=tu_clave
 ```
+Reinicia `npm run dev` cada vez que cambies el `.env`.
+(El `.env` está en `.gitignore`: no lo subas a GitHub.)
 
----
-
-## Ejercicio 1 — PWA React (`pwa-mediclinic`)
-
-### Funcionalidades
-
-- **Login** con usuarios fijos, sesión en `localStorage`, recuperación al recargar y cierre de sesión.
-- **Pacientes**: listado, formulario de registro (nombre, apellido, CC, teléfono) con validación.
-- **Búsqueda** por nombre, apellido o CC (estado en componente padre, lista filtrada en hijo).
-- **PWA**: `manifest.json`, `service-worker.js` con estrategia híbrida (según clase 02).
-
-### Usuarios de prueba
-
-| Usuario | Contraseña |
-|---------|------------|
-| `admin` | `admin123` |
-| `recepcion` | `recep2024` |
-
-### Ejecutar en desarrollo
-
-```bash
-cd pwa-mediclinic
+## 3. Correr
+```
 npm install
 npm run dev
 ```
+Abre http://localhost:5173 y escribe en el buscador.
 
-Abrir `http://localhost:5173`
-
-### Build de producción
-
-```bash
-npm run build
-npm run preview
+## Estructura
+```
+src/
+  services/http.js        cliente fetch reutilizable (URL base, params, headers, HttpError)
+  services/giphy.js       searchGifs(): llama a /gifs/search con api_key, q, limit, offset, rating, lang
+  hooks/useGifSearch.js   estado de la búsqueda + AbortController + "cargar más"
+  pages/Home.jsx          buscador (IonSearchbar con debounce) y cuadrícula de GIFs
 ```
 
-### Instalar como PWA en el celular
-
-1. Desplegar la carpeta `dist/` en un hosting HTTPS (Netlify, Vercel, GitHub Pages, etc.).
-2. Abrir la URL en Chrome (Android) o Safari (iOS).
-3. **Android**: Menú ⋮ → *Instalar aplicación* o *Agregar a pantalla de inicio*.
-4. **iOS**: Compartir → *Agregar a pantalla de inicio*.
-
-### Estrategia del Service Worker (híbrida)
-
-| Recurso | Estrategia |
-|---------|------------|
-| HTML | Network First |
-| JS / CSS | Cache First |
-| Imágenes | Stale While Revalidate |
-| Otros | Network First |
-
----
-
-## Ejercicio 2 — Ionic React (`ionic-mediclinic`)
-
-### Funcionalidades
-
-- **Login** con componentes Ionic e `IonToast` en credenciales incorrectas.
-- **IonTabs**: Visitas, Pacientes, Perfil.
-- **Visitas del día** con paciente, hora y estado.
-- **Detalle de visita** con cambio de estado: `pendiente` → `en_camino` → `finalizada`.
-- Persistencia en `localStorage`.
-
-### Usuarios de prueba
-
-| Usuario | Contraseña |
-|---------|------------|
-| `dr.garcia` | `medico123` |
-| `dr.lopez` | `medico456` |
-
-### Ejecutar en desarrollo
-
-```bash
-cd ionic-mediclinic
-npm install
-npm run dev
-```
-
-Abrir `http://localhost:5173`
-
-### Build
-
-```bash
-npm run build
-```
-
-### Ejecutar en Android (opcional)
-
-Requisitos: Android Studio, Java 17, modo desarrollador en el dispositivo.
-
-```bash
-ionic cap run android
-```
-
----
-
-## Capturas de pantalla
-
-Las capturas se encuentran en la carpeta `screenshots/`:
-
-- `pwa-login.png` — Login PWA
-- `pwa-pacientes.png` — Lista y formulario de pacientes
-- `pwa-busqueda.png` — Búsqueda de pacientes
-- `ionic-login.png` — Login Ionic
-- `ionic-visitas.png` — Tab de visitas del día
-- `ionic-detalle.png` — Detalle de visita con cambio de estado
-- `ionic-perfil.png` — Tab de perfil
-
----
-
-## Rama de entrega
-
-```bash
-git checkout -b parcial-1-nombre-apellido
-```
-
-Reemplazar `nombre-apellido` con tu nombre real antes de entregar.
-
----
-
-## Autor
-
-Estudiante — Desarrollo de Software para Plataformas Móviles  
-Universidad Autónoma de Occidente (UAO)
+## Notas
+- La key "beta" de GIPHY permite ~100 peticiones por hora: si ves el aviso de "demasiadas peticiones", espera.
+- Para llevarla al celular: `npm install @capacitor/android && npm run build && npx cap add android && npx cap sync android && npx cap run android`

@@ -1,0 +1,14 @@
+.gif-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.gif-grid img {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+  background: var(--ion-color-light);
+  min-height: 80px;
+  object-fit: cover;
+}
