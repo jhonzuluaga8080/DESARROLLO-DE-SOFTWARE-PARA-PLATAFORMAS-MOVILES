@@ -4,13 +4,6 @@ App móvil (Ionic + React + Capacitor + Firebase) para pedir comida y bebidas en
 Tiene dos roles: **cliente** (ve el menú, arma el carrito, hace pedidos y chatea) y **administrador**
 (gestiona productos, atiende pedidos y responde chats).
 
-## 👥 Integrantes
-| Integrante | Rama | Módulo |
-|---|---|---|
-| _Nombre 1_ | `feat/auth-roles-routes` | Login, registro, roles y rutas |
-| _Nombre 2_ | `feat/catalog-cart` | Catálogo y carrito |
-| _Nombre 3_ | `feat/orders-admin` | Pedidos y panel de administrador |
-| _Nombre 4_ | `feat/chat-sensors` | Chat en tiempo real, mapa y sensores |
 
 ## 🔗 Enlaces
 - **Repositorio Git:** _pegar aquí el enlace_

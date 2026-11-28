@@ -1,6 +1,6 @@
 # CampusCafé — Alcance del sistema y tecnologías utilizadas
 
-**Curso:** Desarrollo de Software para Plataformas Móviles · **Programa:** _completar_ · **Integrantes:** _completar_
+**Curso:** Desarrollo de Software para Plataformas Móviles · **Programa:** Ingenieria Informatica · **Integrante:** Jhon Dairon Zuluaga Hoyos
 
 ## 1. Descripción
 CampusCafé es una aplicación móvil para que la comunidad del campus pida comida y bebidas en la cafetería sin hacer fila.
