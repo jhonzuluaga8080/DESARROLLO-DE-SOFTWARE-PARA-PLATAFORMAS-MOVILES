@@ -1,0 +1,11 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.empty {
+  text-align: center;
+  color: var(--ion-color-medium);
+}

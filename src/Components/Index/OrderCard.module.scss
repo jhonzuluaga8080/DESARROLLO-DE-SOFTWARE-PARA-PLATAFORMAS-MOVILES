@@ -1,0 +1,19 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.items {
+  margin: 8px 0;
+  padding-left: 18px;
+}
+
+.total {
+  font-weight: bold;
+}
+
+.address {
+  font-size: 13px;
+  color: var(--ion-color-medium);
+}

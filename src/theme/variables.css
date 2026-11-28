@@ -1,0 +1,9 @@
+/* Color principal de la app: café */
+:root {
+  --ion-color-primary: #a0522d;
+  --ion-color-primary-rgb: 160, 82, 45;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #8d4828;
+  --ion-color-primary-tint: #aa6342;
+}

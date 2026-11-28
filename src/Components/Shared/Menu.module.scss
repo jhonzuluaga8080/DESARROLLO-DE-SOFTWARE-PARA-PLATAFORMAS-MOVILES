@@ -1,0 +1,11 @@
+.user {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border-bottom: 1px solid var(--ion-color-light-shade);
+
+  small {
+    color: var(--ion-color-medium);
+  }
+}
